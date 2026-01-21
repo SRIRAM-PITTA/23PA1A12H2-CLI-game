@@ -1,24 +1,20 @@
 
 import java.util.Scanner;
 
-/**
- * Tic Tac Toe - Two-player command-line game in Java Players take turns placing
- * 'X' or 'O' on a 3x3 grid. First to get 3 in a row (horizontal, vertical,
- * diagonal) wins. If board fills without a winner → draw.
- */
+ 
 public class TicTacToe {
 
-    // The game board: ' ' = empty, 'X' or 'O' = played
+    
     private static char[][] board = new char[3][3];
 
-    // Player information
+    
     private static String playerXName;
     private static String playerOName;
 
-    // Current player ('X' starts)
+   
     private static char currentPlayer = 'X';
 
-    // Scanner for user input
+ 
     private static final Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
@@ -26,8 +22,7 @@ public class TicTacToe {
         System.out.println("     Welcome to Tic Tac Toe!     ");
         System.out.println("=====================================");
         System.out.println("This is a two-player game.\n");
-
-        // Get player names
+ 
         System.out.print("Enter name for Player X: ");
         playerXName = scanner.nextLine().trim();
         if (playerXName.isEmpty()) {
@@ -58,7 +53,7 @@ public class TicTacToe {
 
             System.out.print("\nDo you want to play again? (yes/no): ");
             String response = scanner.next().trim().toLowerCase();
-            scanner.nextLine(); // consume leftover newline
+            scanner.nextLine();  
 
             playAgain = response.startsWith("y");
             if (playAgain) {
@@ -113,15 +108,14 @@ public class TicTacToe {
                     }
                 } else {
                     System.out.println("Invalid input! Please enter numbers.");
-                    scanner.next(); // clear invalid token
+                    scanner.next();  
                 }
             }
-            scanner.nextLine(); // consume newline after valid input
+            scanner.nextLine();  
 
-            // Place mark
+            
             board[row][col] = currentPlayer;
-
-            // Check win or draw
+ 
             if (checkWin(currentPlayer)) {
                 printBoard();
                 System.out.println("=====================================");
@@ -163,26 +157,25 @@ public class TicTacToe {
     }
 
     private static boolean checkWin(char player) {
-        // Rows
+       
         for (int i = 0; i < 3; i++) {
             if (board[i][0] == player && board[i][1] == player && board[i][2] == player) {
                 return true;
             }
         }
 
-        // Columns
+         
         for (int j = 0; j < 3; j++) {
             if (board[0][j] == player && board[1][j] == player && board[2][j] == player) {
                 return true;
             }
         }
-
-        // Main diagonal
+ 
         if (board[0][0] == player && board[1][1] == player && board[2][2] == player) {
             return true;
         }
 
-        // Anti-diagonal
+      
         if (board[0][2] == player && board[1][1] == player && board[2][0] == player) {
             return true;
         }
@@ -201,3 +194,4 @@ public class TicTacToe {
         return true;
     }
 }
+
